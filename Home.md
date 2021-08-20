@@ -42,7 +42,7 @@ Consider hub and IP connection as militarized zone. Assume only the worst. Any c
 
 [Point-to-point encryption](https://github.com/SharedKnowledge/ASAPJava/wiki/settings#point-to-point-security) is not optional for most thinkable applications. Just switch it on. ASAP has anything that is required.
 
-## possible loggings
+## your traces in Internet
 Hub will see IP addresses of both side and peer IDs. Mobile phone do not have fixed IP addresses. Internet data are logged by different parties. There will always be a way to find out what IP was connected to hub.
 
 Apps with high security needs can change peer ID frequently. Tracking would be less easy.
