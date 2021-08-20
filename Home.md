@@ -26,7 +26,7 @@ There are two different ways to establish a data connection:
 There will be a data connection from hub to Bob in one way or the other. 
 
 Now, hub would do the same with Alice. Hub has got two data connection, one to Alice, one to Bob. More specific, it has got input and output
-stream from both sides. Hub has no intention to send any information to either side. It links both connection. It links Alice’ output stream to Bobs’ input stream and vice versa, see [StreamLinks](https://github.com/SharedKnowledge/ASAPJava/wiki/Utils#streamlinks) for details.
+stream from both sides. Hub has no intention to send any data to either side. It links both connection. It links Alice’ output stream to Bobs’ input stream and vice versa, see [StreamLinks](https://github.com/SharedKnowledge/ASAPJava/wiki/Utils#streamlinks) for details.
 
 Alice and Bob have got a point-to-point connection to each other and can run an ASAP encounter.
 
