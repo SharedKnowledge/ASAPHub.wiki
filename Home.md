@@ -6,6 +6,8 @@ This feature can be seen as high security setting. Your application gets [full c
 
 Ad hoc networks are not topic of this ASAP project. Using Internet and overlay networks (like TOR) as basis for your ASAP are.
 
+* [Encounter over IP networks](#encounter-over-ip-networks)
+
 # Encounter over IP networks
 Most ASAP apps are assumed to run on mobile phones. How can we establish an Internet connection between two phones? In theory, we could open a server socket (at least) on one side to which the other side could connect. 
 
