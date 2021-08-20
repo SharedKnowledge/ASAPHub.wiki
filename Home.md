@@ -7,6 +7,8 @@ This feature can be seen as high security setting. Your application gets [full c
 Ad hoc networks are not topic of this ASAP project. Using Internet and overlay networks (like TOR) as basis for your ASAP are.
 
 * [Encounter over IP networks](#encounter-over-ip-networks)
+* [Security considerations](#security-considerations)
+* [Hub API](#hub-api)
 
 # Encounter over IP networks
 Most ASAP apps are assumed to run on mobile phones. How can we establish an Internet connection between two phones? In theory, we could open a server socket (at least) on one side to which the other side could connect. 
@@ -31,6 +33,13 @@ Now, hub would do the same with Alice. Hub has got two data connection, one to A
 stream from both sides. Hub has no intention to send any data to either side. It links both connection. It links Alice’ output stream to Bobs’ input stream and vice versa, see [StreamLinks](https://github.com/SharedKnowledge/ASAPJava/wiki/Utils#streamlinks) for details.
 
 Alice and Bob have got a point-to-point connection to each other and can run an ASAP encounter.
+
+# Security considerations
+
+
+
+# Hub API
+
 
 
 
