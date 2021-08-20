@@ -35,7 +35,25 @@ stream from both sides. Hub has no intention to send any data to either side. It
 Alice and Bob have got a point-to-point connection to each other and can run an ASAP encounter.
 
 # Security considerations
+You should **not trust any infrastructure element when it comes to security**. You can have a look in our hub implementation. You would see that no transmitted data a logged etc. But you cannot be sure what hub really runs on a system.
 
+Consider hub and IP connection as militarized zone. Assume only the worst. Any communication is watched. There will be endless attempts to analyse and even modify your communication.
+
+[Point-to-point encryption](https://github.com/SharedKnowledge/ASAPJava/wiki/settings#point-to-point-security) is not optional for most thinkable applications. Just switch it on. ASAP has anything that is required.
+
+## possible loggings
+Hub will see IP addresses of both side and peer IDs. Mobile phone do not have fixed IP addresses. Internet data are logged by different parties. There will always be a way to find out what IP was connected to hub.
+
+Apps with high security needs can change peer ID frequently. Tracking would be less easy.
+
+### insanely high security scenario
+Apps with insanely high security could leverage our ASAP gossip feature. Just a single idea for illustration: Alice might want to send a message to Bob. Alice would use end-to-end encryption. Only Bob could decrypt the message.
+
+Alice would not send this message directly but deliver it to other peer be means of e.g. Bluetooth. Clara, David and other peer could get that message. David might connect to a hub and meet Evelyn. They use point-to-point encryption. Potential eavesdroppers would log an encrypted communication between two entities. They could find out who was behind the temporary IP address with serious efforts. They have learned: David and Evelyn exchanged an encrypted message.
+
+ASAP is a gossip protocol. Evelyn would transmit Alice’ message further until it reaches Bob. ASAP behaves very similar to an onion network like TOR in this scenario. 
+
+Data encryption is well known. This feature makes it virtually impossible to figure out that there was a communication between Alice and Bob. **The could even hide their existence** if they are careful.
 
 
 # Hub API
