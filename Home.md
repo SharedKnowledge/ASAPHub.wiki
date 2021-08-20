@@ -53,13 +53,12 @@ Alice would not send this message directly but deliver it to other peer be means
 
 ASAP is a gossip protocol. Evelyn would transmit Alice’ message further until it reaches Bob. ASAP behaves very similar to an onion network like TOR in this scenario. 
 
-Data encryption is well known. This feature makes it virtually impossible to figure out that there was a communication between Alice and Bob. **The could even hide their existence** if they are careful.
-
+Data encryption is well known. This feature makes it virtually impossible to figure out that there was a communication between Alice and Bob at all. **The could even hide their existence** if they are careful.
 
 # Hub API
+Hub as got an API. We strongly recommend against using it directly. Use our [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/net/sharksystem/hub/peerside/ASAPHubManager.java) instead. 
 
-
-
+TODO
 
 # Javadoc
 [Javadoc](http://www.sharksystem.net/asap/javadocASAPHub/)
