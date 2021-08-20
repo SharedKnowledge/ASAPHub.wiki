@@ -11,7 +11,19 @@ Most ASAP apps are assumed to run on mobile phones. How can we establish an Inte
 
 That is out of the question in real world scenarios. 1) How would the other side get IP address of this phone?. 2) We do not want to have a mobile phone with an open server port. Phones are vulnerable devices. We do not want to worsen the situation.
 
-A hub is a process. It runs on a machine with an open port. An ASAP peer can connect and register itself with an (its) ID. Hub provides a list of other registered peers. A peer can ask hub to create a connection to another peer.
+A hub is a process. It runs on a machine with an open port. An ASAP peer can connect and register itself with an (its) ID. Now, there is a connection between peer to hub over an IP network, most probably Internet. We call it a hub connection. There runs a hub protocol between both side. Hub provides a list of other registered peers.  
+
+Assumed, Alice and Bob have registered to a hub. Alice knows that Bob is also connected to this hub. Alice could ask hub to create a connection to Bob.
+
+Hub would ask Bob to connect to Alice. We talk about a data connection to separate it from the previous hub connection. It is still an IP connection. One is used to run the hub protocol. The other (data connection) is used to run an ASAP encounter and to exchange data.
+
+There are two different ways to establish a data connection:
+
+* Hub creates a new temporary server socket. It asks Bob to connect to this socket. A new connection would be created. Bob would have two connections to hub: Hub and data connection.
+
+* Hub and peer stop the hub connection for a while. The already existing IP connection will be used to run the data connection.
+
+There will be a data connection in one way or the other from hub to Bob.
 
 
 
