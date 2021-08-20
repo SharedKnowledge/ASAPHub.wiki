@@ -23,7 +23,12 @@ There are two different ways to establish a data connection:
 
 * Hub and peer stop the hub connection for a while. The already existing IP connection will be used to run the data connection.
 
-There will be a data connection in one way or the other from hub to Bob.
+There will be a data connection from hub to Bob in one way or the other. 
+
+Now, hub would do the same with Alice. Hub has got two data connection, one to Alice, one to Bob. More specific, it has got input and output
+stream from both sides. Hub has no intention to send any information to either side. It links both connection. It links Alice’ output stream to Bobs’ input stream and vice versa, see [StreamLinks](https://github.com/SharedKnowledge/ASAPJava/wiki/Utils#streamlinks) for details.
+
+Alice and Bob have got a point-to-point connection to each other and can run an ASAP encounter.
 
 
 
