@@ -124,7 +124,8 @@ asapASAPHubManager.addHub(hubConnector);
 ...
 // can be removed
 asapASAPHubManager.removeHub(hubConnector);
-
 ```
+
+Haave a look in our [test package](https://github.com/SharedKnowledge/ASAPHub/tree/master/tests/net/sharksystem/hub) for further examples.
 # Javadoc
 [Javadoc](http://www.sharksystem.net/asap/javadocASAPHub/)
