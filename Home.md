@@ -106,7 +106,11 @@ You can add and remove ```HubConnector ``` object to a [ASAPHubManager](https://
 ASAPPeer peer = ...;
 ASAPEncounterManager asapEncounterManager = new ASAPEncounterManagerImpl(peer);
 // create hub manager with encounter manager
-ASAPHubManager asapASAPHubManager = new ASAPHubManagerImpl(asapEncounterManager);
+ASAPHubManagerImpl hubManagerImpl = new ASAPHubManagerImpl(asapEncounterManager);
+// start it
+hubManagerImpl.start();
+// use interface - clean is cleaner
+ASAPHubManager asapASAPHubManager = hubManagerImpl;
 // see step 3. Overwrite default (default 600 s = 10 minutes) if you like
 asapASAPHubManager.setTimeOutInMillis(maxTimeOutMillis);
 // create a hub hubConnector
