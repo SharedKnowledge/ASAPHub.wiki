@@ -1,10 +1,48 @@
 # TCP Hub
 There is one hub implementation right now, see [TCPHub](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/net/sharksystem/hub/hubside/TCPHub.java). It is single class with a main-method. Launch it. Use parameter -help to get information about possible parameters.
 
-_Read our section about implementing unit tests with a hub_.
+ASAP/Shark developers on Android do not have
+to deal with this considerations at all. See section [hub management on Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki/HubManagement). Still, we strongly suggest to implement your application logic in a separate Java project. Your Android project provides 
+only a GUI for your users.
+
+Read our section about unit tests with a hub.
+
+If your are more interested in using a hub, go ahead.
 
 # Hub Connector
-A hub is a process that runs on – most probably – its own host engine and can be contacted e.g. with TCP (other protocols under construction, e.g. TOR, Bluetooth etc.). Peers create a _hub connection_. 
+A hub is a process that runs on – most probably – its own host engine and can be contacted e.g. with TCP (other protocols under construction, e.g. TOR, Bluetooth etc.). Peers create a _hub connection_. There is a hub protocol that runs between hub and peer. Developers do not have to care about it at all.
+
+There are several ways to create such connections. We start with the most convenient one.
+
+## HubManager
+A peer can use more than one hub. 
+
+(Reminder: a hub is not a server. It is a relay. It has no memory whatsoever. It is very useful to have a number of hubs in place for real applications. You should also consider to change hubs frequently.) 
+
+There is a HubManager that helps to deal with one or more hubs. 
+
+You should be familar with [SharkComponents](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent). You might also read section
+[ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
+
+```java
+SharkPeer sharkPeer = ...; // 
+ASAPEncounterManagerImpl encounterManager = ...;
+ASAPHubManager hubManager = ASAPHubManagerImpl.createASAPHubManager(encounterManager);
+
+// create one or more descriptions
+Collection<HubConnectorDescription> hubDescriptions = new ArrayList<>();
+HubConnectorDescription localHostHubDescription =
+   new TCPHubConnectorDescriptionImpl("localhost", 6910, true);
+hubDescriptions.add(localHostHubDescription);
+
+// hub manager will do the rest
+HubManager.connectASAPHubs(hubDescriptions, sharkPeer.getASAPPeer(), true);
+```
+
+TODO - we work on this documentation
+
+## HubConnector
+
 
 Peers only can connect via a TCP connection. There are . TCP only yet. There are several ways to 
 
