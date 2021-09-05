@@ -1,0 +1,78 @@
+# TCP Hub
+There is one hub implementation right now, see [TCPHub](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/net/sharksystem/hub/hubside/TCPHub.java). It is single class with a main-method. Launch it. Use parameter -help to get information about possible parameters.
+
+_Read our section about implementing unit tests with a hub_.
+
+# Hub Connector
+A hub is a process that runs on – most probably – its own host engine and can be contacted e.g. with TCP (other protocols under construction, e.g. TOR, Bluetooth etc.). Peers create a _hub connection_. 
+
+Peers only can connect via a TCP connection. There are . TCP only yet. There are several ways to 
+
+
+Class names in that project had the 
+tendency to become quite lengthy. 
+
+```java
+HubConnector hubConnector = SharedTCPChannelConnectorPeerSide.createTCPHubConnector(host, specificPort);
+NewConnectionListener listener = ...; // you have to implement this listener
+hubConnector.addListener(listener);
+
+// tell hub who you are - other peers will find you
+hubConnector.connectHub(PEER_ID);
+// get list of peer connected to this hub
+hubConnector.getPeerIDs();
+// get fresh status information from hub, especially peer ids
+hubConnector.syncHubInformation();
+```
+This code creates ```HubConnector ``` object and adds a listener. The listener is called when a point-to-point connection to another peer is
+established. An ASAP encounter should be initiated. We strongly suggest using our [EncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager). A working implementation of a listener would be very simple:
+
+```java
+class YourNewConnectionListener implements NewConnectionListener {
+    private final EncounterManager em;
+    YourNewConnectionListener(EncounterManager em) { this.em = em; }
+    public void notifyPeerConnected(CharSequence targetPeerID, StreamPair streamPair) {
+        try {
+            this.em.handleEncounter(streamPair, EncounterConnectionType.INTERNET);
+        }
+        catch(IOException e) { /* write a log */ }
+    }
+}
+```
+Peers connect and disconnect from hub. It would be useful to get a fresh peer list from time to time, create a new connection to peers etc.
+Good news: You do not have to implement this algorithm but to use ASAPHubManager
+
+## ASAPHubManager
+You can add and remove ```HubConnector ``` object to a [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/net/sharksystem/hub/peerside/ASAPHubManager.java). This manager performs a simple algorithm:
+
+1. Get a fresh list of peers from each connected hub
+2. establish a connection to each peer - peers newer met first
+3. wait a while
+4. Go back to step 1
+
+```java
+// create an encouter manager
+ASAPPeer peer = ...;
+ASAPEncounterManager asapEncounterManager = new ASAPEncounterManagerImpl(peer);
+// create hub manager with encounter manager
+ASAPHubManagerImpl hubManagerImpl = new ASAPHubManagerImpl(asapEncounterManager);
+// start it
+hubManagerImpl.start();
+// use interface - clean is cleaner
+ASAPHubManager asapASAPHubManager = hubManagerImpl;
+// see step 3. Overwrite default (default 600 s = 10 minutes) if you like
+asapASAPHubManager.setTimeOutInMillis(maxTimeOutMillis);
+// create a hub hubConnector
+HubConnector hubConnector = SharedTCPChannelConnectorPeerSide.createTCPHubConnector(host, specificPort);
+// add a listener - use same encounter manager object!
+NewConnectionListener listener = new YourNewConnectionListener(asapEncounterManager);
+// add to hub manager
+asapASAPHubManager.addHub(hubConnector);
+
+// connectors to other hubs can be added as well
+...
+// can be removed
+asapASAPHubManager.removeHub(hubConnector);
+```
+
+Have a look in our [test package](https://github.com/SharedKnowledge/ASAPHub/tree/master/tests/net/sharksystem/hub) for further examples.
