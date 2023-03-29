@@ -76,7 +76,13 @@ asapASAPHubManager.addHub(hubConnector);
 asapASAPHubManager.removeHub(hubConnector);
 ```
 
-TODO - we work on this documentation
+### example usage of the ASAPHubManager
+
+An example how to start an encounter between Alice and Bob using the `ASAPHubManager` can be found [here](https://github.com/SharedKnowledge/ASAPHub/blob/a9b5b3347da723b3824d8290ac1f57bfd1617599/src/test/java/net/sharksystem/hub/HubUsageTests.java#L181).
+
+### connect to the hub without using the ASAPHubManager (not recommended)
+
+It's also possible to connect to the Hub without using the ASAPHubManager. An example for this approach can be found [here](https://github.com/SharedKnowledge/ASAPHub/blob/a9b5b3347da723b3824d8290ac1f57bfd1617599/src/test/java/net/sharksystem/hub/HubUsageTests.java#L103).
 
 ## HubConnector
 
