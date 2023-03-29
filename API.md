@@ -118,4 +118,4 @@ Good news: You do not have to implement this algorithm but to use ASAPHubManager
 
 
 
-Have a look in our [test package](https://github.com/SharedKnowledge/ASAPHub/tree/master/tests/net/sharksystem/hub) for further examples.
+Have a look in our [test package](https://github.com/SharedKnowledge/ASAPHub/tree/master/src/test/java/net/sharksystem/hub) for further examples.
