@@ -1,5 +1,5 @@
 # TCP Hub
-There is one hub implementation right now, see [TCPHub](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/net/sharksystem/hub/hubside/TCPHub.java). It is single class with a main-method. Launch it. Use parameter -help to get information about possible parameters.
+There is one hub implementation right now, see [ASAPTCPHub](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/hubside/ASAPTCPHub.java). It is single class with a main-method. Launch it. Use parameter -help to get information about possible parameters.
 
 ASAP/Shark developers on Android do not have
 to deal with this considerations at all. See section [hub management on Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki/HubManagement). Still, we strongly suggest to implement your application logic in a separate Java project. Your Android project provides 
