@@ -21,7 +21,10 @@ The CLI provides the following commands:
 
 The automated CLI tests can be used to implement integration tests based on findings from the manual testing. 
 The test class reads all testplans from the `testplans` directory.
-A test plan is defined as `.txt` file which has one CLI command at each line. Each test plan file represents one test. 
+A test plan is defined as subdirectory contain one `.txt` file for each peer.
+The testplan `.txt` files have one CLI command at each line. 
+After reading the testplan files the `AutomatedCLITests` class will create one HubConnector-CLI instance for each peer.
+The commands from the `.txt` files will be used as user input.
 This approach makes it possible to trace back bugs which were found while manual testing.
 
 ![](https://github.com/SharedKnowledge/ASAPHub/wiki/img/automated_cli_tests.svg)
@@ -45,6 +48,6 @@ testplans/
 │  ├─ bob.txt
 ```
 
-
+The ASAPHub repository already contains some [example testplans](https://github.com/SharedKnowledge/ASAPHub/tree/master/testplans).
 
 # HubUsageTests
