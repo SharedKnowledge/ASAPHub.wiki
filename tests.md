@@ -19,11 +19,32 @@ The CLI provides the following commands:
 
 # Automated CLI tests
 
-The automated CLI tests can be used to implement integration tests. The test class reads all test plans from the `testplans` directory.
+The automated CLI tests can be used to implement integration tests based on findings from the manual testing. 
+The test class reads all testplans from the `testplans` directory.
 A test plan is defined as `.txt` file which has one CLI command at each line. Each test plan file represents one test. 
 This approach makes it possible to trace back bugs which were found while manual testing.
 
-
 ![](https://github.com/SharedKnowledge/ASAPHub/wiki/img/automated_cli_tests.svg)
+
+### create a new test plan
+
+1. create new subdirectory inside `testplans/`
+2. create a `.txt` file for each peer
+3. add the CLI commands of each peer to these files
+4. execute the test class `AutomatedCLITests` which is located at `src/test/java/net/sharksystem/hub/AutomatedCLITests.java`
+
+### testplan file structure
+
+The following directory tree shows the file structure to setup a integration for alice and bob.
+Each subdirectory represents one integration test.
+
+```
+testplans/
+├─ alice_bob_encounter_good/
+│  ├─ alice.txt
+│  ├─ bob.txt
+```
+
+
 
 # HubUsageTests
