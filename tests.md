@@ -51,3 +51,9 @@ testplans/
 The ASAPHub repository already contains some [example testplans](https://github.com/SharedKnowledge/ASAPHub/tree/master/testplans).
 
 # HubUsageTests
+
+The class [HubUsageTests](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/test/java/net/sharksystem/hub/HubUsageTests.java)
+implements integration tests which are showing how to use the hub. 
+Additionally these tests could be used as healthcheck to make sure everything is working fine after refactoring the source code.
+The `HubUsageTests` class implements tests using the `HubManager` and also tests using a self implemented HubConnector class.
+Inside these tests an ASAP encounter between alice and bob is initiated.
