@@ -1,5 +1,7 @@
 This guide shows how to get started with ASAPPeers and the ASAPHub using the HubTester application. Each HubTester instance represents one ASAPPeer. The application creates a ASAPPeer and uses HubConnectionManager to establish a connection to the ASAPHub. 
 
+The implementation of the [HubTester.java](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/HubTester.java) is also a good reference for how to get started with ASAPPeers, the EncounterManager and the HubConnectionManager.
+
 # 1. Launch the ASAPHub
 
 - clone the ASAPHub repository on your local machine
