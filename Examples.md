@@ -55,9 +55,36 @@ The implementation without a division into app and service layers (using the Hub
 An example of an implementation of the HubConnectionManager where a separation between the app and service layers occurs can be found in the [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/wiki/HubManagement) library.
 
 
+In addition, a mini example of using the HubConnectionManagerImpl class is shown below. In this example, the HubConnectionManagerImpl class is used to manage the connection between ASAPPeer and the ASAPHub.
+
+```java
+String host = "127.0.0.1";
+int port = 6910;
+boolean multiChannel = true;
+
+HubConnectorDescription hcd = new TCPHubConnectorDescriptionImpl(host, port, multiChannel);
+
+String peerId = "alice";
+CharSequence format = "ASAP_EXAMPLE_APP";
+ASAPPeerFS asapPeer = new ASAPTestPeerFS(peerId, new ArrayList<>(Collections.singletonList(format)));
+HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(new ASAPEncounterManagerImpl(asapPeer), asapPeer);
+
+// connect to hub
+hubConnectionManager.connectHub(hcd);
+
+// get list of connected hubs
+List<HubConnectorDescription> hubConnectorDescriptions = hubConnectionManager.getConnectedHubs();
+
+// get failed attempts
+List<HubConnectionManager.FailedConnectionAttempt> failedConnectionAttempts = hubConnectionManager.getFailedConnectionAttempts();
+
+// disconnect from hub
+hubConnectionManager.disconnectHub(hcd);
+```
+
 ### 3. integrate your application using the HubConnector
 
-Alternatively it's also possible to setup a hub connection without using the `ASAPHubManager`.
+Alternatively, it's also possible to setup a hub connection without using the `ASAPHubManager`.
 For this approach it's mandatory to [implement a listener](https://github.com/SharedKnowledge/ASAPHub/wiki/API#hubconnector) which implements the interface `NewConnectionListener`.
 
 ```java
