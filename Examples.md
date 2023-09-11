@@ -40,7 +40,20 @@ aliceHubManager.connectASAPHubs(hubDescriptions, alicePeer, true);
 
 An E2E Test which shows how to start an encounter between Alice and Bob using the `ASAPHubManager` can be found [here](https://github.com/SharedKnowledge/ASAPHub/blob/a9b5b3347da723b3824d8290ac1f57bfd1617599/src/test/java/net/sharksystem/hub/HubUsageTests.java#L181).
 
-### 2. integrate your application using the HubConnector
+### 2. integrate your application using the HubConnectionManager
+
+Another comfortable way to establish a connection with the ASAPHub is by using the HubConnectionManager interface. The hub manager provides methods to manage connections to one or more ASAPHubs from an ASAP peer. This includes establishing connections, displaying failed connection attempts, and tearing down connections.
+
+The idea behind the HubConnectionManager is to give developers the ability to divide the application into a service and an app layer. The HubConnectionManager interface is implemented by the abstract class BasicHubConnectionManager. This class provides a base implementation for various implementations of a HubConnectionManager.
+
+![class_diagram_hub_connection_manager](https://www.plantuml.com/plantuml/svg/jLHXQy8m4FsUNn7mYyErlq26pZ4K9WZ-WcjoRSFIjEJIWMppjozLQGSkqWZxfEszrtllSNSBSc1TMsd6X0OYRj2bL89zfmCvhDAopT9rcwrgOr0uLPij62ZGRgf6yq-MyEL-kTiXMWu4JVVdyiwJVaFB_f5D-4Uj9AU34M-A74qVsEpyIfoxUEfqw5dR5oHXLTDrxw5IKGHQzF9N9PW2POZncDMrHXYO5dEBL7fufzLB_MRAEBGv21mTbW_gEDxXCU0m0kqbTfLEyZp0VE85kai1fGVHjAUyWj8e1njBvzqrxaG9rEWK3OECd0NXU7YQde6K2AGquRes1VTSTzN15s_xAONqWD4uNn-WrshIO0Xv806M3EhtVhZ_6lI41sJnN1cvXmetfiC6v_EcjVzSfE2OpUB7R3OYzkZPYr_BBHBvtpKOgOSblUjQ78FNWeq-4lElD8tRcBXlHzrsTcU8yOs2ZWD6aYJk-miqigtq3m00)
+
+An example of a complete implementation of the HubConnectionManager is provided by the class HubConnectionManagerImpl. It can be used to establish a connection to the hub from an ASAP peer implemented in Java. This implementation is also used in the HubTester demo application.
+
+In addition to this HubConnectionManager implementation, there is an implementation for the [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid) library.
+
+
+### 3. integrate your application using the HubConnector
 
 Alternatively it's also possible to setup a hub connection without using the `ASAPHubManager`.
 For this approach it's mandatory to [implement a listener](https://github.com/SharedKnowledge/ASAPHub/wiki/API#hubconnector) which implements the interface `NewConnectionListener`.
