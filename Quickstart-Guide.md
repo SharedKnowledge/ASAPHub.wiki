@@ -43,3 +43,7 @@ peer1: received message from peer 'peer2' (ASAP_EXAMPLE_APP|asap://exampleURI): 
 ```
 
 Congratulations! You build your first ASAP Ad-Hoc network using two ASAPPeers and one ASAPHub.
+
+## Use HubTester with ASAPAndroid
+
+The HubTester can not only be used to exchange messages between HubTester instances but also to exchange messages between a HubTester and an [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid) peer. This allows testing the connection from an ASAPPeer through the hub to an ASAPAndroidPeer.
