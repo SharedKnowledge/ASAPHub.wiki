@@ -1,4 +1,9 @@
+
 This guide shows how to get started with ASAPPeers and the ASAPHub using the HubTester application. Each HubTester instance represents one ASAPPeer. The application creates a ASAPPeer and uses HubConnectionManager to establish a connection to the ASAPHub. 
+
+After the ASAPHub has been launched, the HubTester application can be used to test the deployment. HubTester can be launched from different machines to check if the Hub is accessible and whether messages are being forwarded from one machine to another through the Hub.
+
+In addition to its role as a health check or demo application, the HubTester can also be used for load testing. To accomplish this, multiple instances of HubTesters can be launched, each configured to send messages every few milliseconds. The number of HubTester instances can be continuously increased to test the stability of the hub.
 
 The implementation of the [HubTester.java](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/HubTester.java) is also a good reference for how to get started with ASAPPeers, the EncounterManager and the HubConnectionManager.
 
@@ -38,5 +43,3 @@ peer1: received message from peer 'peer2' (ASAP_EXAMPLE_APP|asap://exampleURI): 
 ```
 
 Congratulations! You build your first ASAP Ad-Hoc network using two ASAPPeers and one ASAPHub.
-
-The HubTester can be used for health check and demo use cases. Furthermore, it's also possible to create small load tests. For this purpose you could launch e.g. 10 HubTester instances sending one message every 0.5 seconds from each instance. 
