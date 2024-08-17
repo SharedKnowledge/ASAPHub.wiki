@@ -58,8 +58,15 @@ There are two sub-project in place:
 
 It always depends on your application requirements. At least, you can chose.
 
-Anyway, we need a way to make hub descriptions persistent on a peer. Good news. A SharkPeer can remember.
+Anyway, we need a way to make hub descriptions persistent on a peer. Good news. A SharkPeer can remember and forget.
 
+```java
+SharkPeer sharkPeer;
+// remember
+sharkPeer.addHubDescription(hcd); 
+// forget
+sharkPeer.removeHubDescription(hcd);
+```
 
 # Details on Hub Manager Management
 
