@@ -1,8 +1,8 @@
 toc:
-[Setup](.)
-[Connect and Disconnect]
-[Persist Hub Connection Descriptions]
-[][][]
+* [Setup](./Peer-side-API#setup)
+* [Connect and Disconnect](./Peer-side-API#Connect-and-Disconnect)
+* [Persist Hub Connection Descriptions]
+* [][][]
 # Setup
 We want to hide as much complexity as possible from application developers. We make it short. Here is the less complex and best way to work with a hub in your ASAP based application.
 
