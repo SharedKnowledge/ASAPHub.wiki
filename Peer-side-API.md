@@ -6,9 +6,18 @@ We assume, you are already familiar with our [ASAPEncounterManager](https://gith
 Here is the code you should copy into your application.
 
 ```java
-SharkPeer sharkPeer = ...;
-ASAPEncounterManagerImpl encounterManager = ...;
-ASAPHubManager hubManager = ASAPHubManagerImpl.createASAPHubManager(encounterManager);
+SharkPeer sharkPeer = ...; // there is a peer
+ASAPPeer asapPeer = sharkPeer.getASAPPeer(); // there is always an ASAP peer inside
+// we need also the peer in its role of a connection handler
+ASAPConnectionHandler asapHandler = (ASAPConnectionHandler) asapPeer();
+
+// setup the system
+
+// create an encounter manager
+ASAPEncounterManagerImpl encounterManager = new ASAPEncounterManagerImpl(asapHandler, asapPeer.getPeerID());
+
+// create a hub manager on peer side and link it with encounter manager
+HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(this.encounterManager, asapPeer);
 
 // create one or more descriptions
 Collection<HubConnectorDescription> hubDescriptions = new ArrayList<>();
@@ -19,6 +28,7 @@ hubDescriptions.add(localHostHubDescription);
 // hub manager will do the rest
 HubManager.connectASAPHubs(hubDescriptions, sharkPeer.getASAPPeer(), true);
 ```
+
 ### add and remove HubConnector
 
 You can add and remove `HubConnector` objects to a [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/ASAPHubManager.java). This manager performs a simple algorithm:
