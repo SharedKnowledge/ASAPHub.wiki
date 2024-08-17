@@ -21,7 +21,7 @@ HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(this.en
 ```
 Now we are ready to work with a hub.
 
-# connect and disconnect
+# Connect and Disconnect
 A peer can be connected to a hub by calling a single methode: ```hubConnectionManager.connectHub```. It requires a single parameter, a [HubConnectorDescription](http://sharksystem.net/asap/javadocASAPHub/net/sharksystem/hub/peerside/HubConnectorDescription.html). It is a simple data structure comprising parameter required to access a hub.
 
 ```java
@@ -37,7 +37,28 @@ hubConnectionManager.disconnectHub(hcd);
 ```
 This code breaks the connection to the hub.
 
-# getting information
+```java
+List<HubConnectorDescription> hcdList  = hubConnectionManager.getConnectedHubs();
+```
+You can get a list of hub connections which are actually in place.
+
+# Persist Hub Connection Descriptions
+Actually, we do not know how you will use hubs in your application. We consider hubs a more fluent entity. It is launched, runs a while(minutes, hours, maybe days) but disappears soon.
+
+The obvious question is a version of the chicken-and-the-egg problem. Where would we get information on a hub in the first place. Once we have it, we can disseminate information on next hubs in our application. But how to find the first.
+
+There are two sub-project in place: 
+* We send hub information in social networks steganographic hidden. It is, of course, not a perfect safe solution. But it could be useful in some application classes.
+* We use a P2P system like libp2p / disc to provide hub descriptions. Those information are public.
+
+It always depends on your application requirements. At least, you can chose.
+
+Anyway, we need a way to make hub descriptions persistent on a peer. Good news. A SharkPeer can remember.
+
+
+# Details on Hub Manager Management
+
+
 
 You can add and remove `HubConnector` objects to a [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/ASAPHubManager.java). This manager performs a simple algorithm:
 This approach enables you to connect to the Hub using a custom HubConnector object.
