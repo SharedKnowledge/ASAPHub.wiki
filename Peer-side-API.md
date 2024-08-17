@@ -28,7 +28,9 @@ A peer can be connected to a hub by calling a single methode: ```hubConnectionMa
 HubConnectorDescription hcd = new TCPHubConnectorDescriptionImpl("localhost", 6666, true);
 hubConnectionManager.connectHub(hcd);
 ```
-This code would try to establish a connection to a hub available on the same machine with an open TCP port on 6666. That's it actually. A new connection attempt would be redirected to the encouter manager. It would briefly check if a new ASAP session is useful. The actual ASAP session would be performed by its ASAP peer.
+This code would try to establish a connection to a hub available on the same machine with an open TCP port on 6666. Nothing more to do for app developers.
+
+A new connection attempt would be redirected to the encouter manager. It would briefly check if a new ASAP session is useful. The actual ASAP session would be performed by its ASAP peer.
 
 ```java
 hubConnectionManager.disconnectHub(hcd);
