@@ -1,28 +1,5 @@
-# TCP Hub
-There is one hub implementation right now, see 
-[ASAPTCPHub](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/hubside/ASAPTCPHub.java). 
-It is single class with a main-method. Launch it. Use parameter -help to get information about possible parameters.
+# Important part
 
-ASAP/Shark developers on Android do not have
-to deal with this considerations at all. 
-See section [hub management on Android](https://github.com/SharedKnowledge/ASAPAndroid/wiki/HubManagement).
-Still, we strongly suggest to implement your application logic in a separate Java project. Your Android project provides 
-only a GUI for your users.
-
-Read our section about unit tests with a hub.
-
-If you are more interested in using a hub, go ahead.
-
-# Hub Connector
-A hub is a process that runs on – most probably – its own host engine and can be contacted e.g. with TCP 
-(other protocols under construction, e.g. TOR, Bluetooth, LoRa etc.). Peers create a hub connection. 
-There is a hub protocol that runs between hub and peer. Developers do not have to care about it at all.
-
-There are several ways to create such connections:
-
-1. using the ASAPHubManager
-2. using a HubConnector combined with an EncounterManager
-3. using a HubConnector with a custom NewConnectionListener
 
 ## 1. ASAPHubManager
 We start with the most convenient way to establish a connection to the hub. A peer can use more than one hub. 
