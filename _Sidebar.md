@@ -1,6 +1,7 @@
 # Developer Guide
 1. [Concept](./Home)
-2. [API](./API)
+# Peer side
+2. [API](./Peer-side-API)
 3. [Getting Started](./Examples)
 4. [Tests with a hub](./tests)
 5. [Setup an ASAP hub](./setup)
