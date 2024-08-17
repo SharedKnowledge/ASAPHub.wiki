@@ -1,13 +1,13 @@
-toc:
+We want to hide as much complexity as possible from application developers. We make it short. We only describe the least complex and also the best way to work with a hub in your ASAP based application. You need to setup the system first. It is just a single code line to connect to and disconnect from a hub.
+
+We assume, you are already familiar with our [ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
 * [Setup](./Peer-side-API#setup)
 * [Connect and Disconnect](./Peer-side-API#Connect-and-Disconnect)
 * [Persist Hub Connection Descriptions](./Peer-side-API#Persist-Hub-Connection-Descriptions)
 * [Details on Hub Manager Management](./Peer-side-API#Details-on-Hub-Manager-Management)
 
 # Setup
-We want to hide as much complexity as possible from application developers. We make it short. Here is the less complex and best way to work with a hub in your ASAP based application.
 
-We assume, you are already familiar with our [ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
 
 Here is the code you should copy into your application.
 
