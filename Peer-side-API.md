@@ -22,32 +22,20 @@ HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(this.en
 Now we are ready to work with a hub.
 
 # connect and disconnect
-A peer can be connected to a hub by calling a single methode: ```hubConnectionManager.connectHub```.
+A peer can be connected to a hub by calling a single methode: ```hubConnectionManager.connectHub```. It requires a single parameter, a [HubConnectorDescription](http://sharksystem.net/asap/javadocASAPHub/net/sharksystem/hub/peerside/HubConnectorDescription.html). It is a simple data structure comprising parameter required to access a hub.
 
 ```java
-SharkPeer sharkPeer = ...; // there is a peer
-ASAPPeer asapPeer = sharkPeer.getASAPPeer(); // there is always an ASAP peer inside
-// we need also the peer in its role of a connection handler
-ASAPConnectionHandler asapHandler = (ASAPConnectionHandler) asapPeer();
-
-// setup the system
-
-// create an encounter manager
-ASAPEncounterManagerImpl encounterManager = new ASAPEncounterManagerImpl(asapHandler, asapPeer.getPeerID());
-
-// create a hub manager on peer side and link it with encounter manager
-HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(this.encounterManager, asapPeer);
-
-// create one or more descriptions
-Collection<HubConnectorDescription> hubDescriptions = new ArrayList<>();
-HubConnectorDescription localHostHubDescription =
-   new TCPHubConnectorDescriptionImpl("localhost", 6910, true);
-hubDescriptions.add(localHostHubDescription);
-
-// hub manager will do the rest
-HubManager.connectASAPHubs(hubDescriptions, sharkPeer.getASAPPeer(), true);
+HubConnectorDescription hcd = new TCPHubConnectorDescriptionImpl("localhost", 6666, true);
+hubConnectionManager.connectHub(hcd);
 ```
+This code would try to establish a connection to a hub available on the same machine with an open TCP port on 6666. That's it actually. A new connection attempt would be redirected to the encouter manager. It would briefly check if a new ASAP session is useful. The actual ASAP session would be performed by its ASAP peer.
 
+```java
+hubConnectionManager.disconnectHub(hcd);
+```
+This code breaks the connection to the hub.
+
+# getting information
 
 You can add and remove `HubConnector` objects to a [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/ASAPHubManager.java). This manager performs a simple algorithm:
 This approach enables you to connect to the Hub using a custom HubConnector object.
