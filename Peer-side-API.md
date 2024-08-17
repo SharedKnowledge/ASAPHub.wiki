@@ -1,19 +1,9 @@
 # Important part
+We want to hide as much complexity as possible from application developers. We make it short. Here is the less complex and best way to work with a hub in your ASAP based application.
 
+We assume, you are already familiar with our [ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
 
-## 1. ASAPHubManager
-We start with the most convenient way to establish a connection to the hub. A peer can use more than one hub. 
-
-(Reminder: a hub is not a server. It is a relay. It has no memory whatsoever. It is very useful to have a number of 
-hubs in place for real applications. You should also consider to change hubs frequently.) 
-
-There is a HubManager that helps to deal with one or more hubs. 
-
-You should be familiar with [SharkComponents](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent). 
-You might also read section [ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
-
-Using the `connectASAPHubs` method is the easiest way to establish a connection to the hub. 
-The method creates a HubConnector object for you and calls the `connectHub` and `addHub` methods of the ASAPHubManager.
+Here is the code you should copy into your application.
 
 ```java
 SharkPeer sharkPeer = ...;
