@@ -1,9 +1,28 @@
-# Important part
+# Setup
 We want to hide as much complexity as possible from application developers. We make it short. Here is the less complex and best way to work with a hub in your ASAP based application.
 
 We assume, you are already familiar with our [ASAPEncounterManager](https://github.com/SharedKnowledge/ASAPJava/wiki/EncounterManager).
 
 Here is the code you should copy into your application.
+
+```java
+SharkPeer sharkPeer = ...; // there is a peer
+ASAPPeer asapPeer = sharkPeer.getASAPPeer(); // there is always an ASAP peer inside
+// we need also the peer in its role of a connection handler
+ASAPConnectionHandler asapHandler = (ASAPConnectionHandler) asapPeer();
+
+// setup the system
+
+// create an encounter manager
+ASAPEncounterManagerImpl encounterManager = new ASAPEncounterManagerImpl(asapHandler, asapPeer.getPeerID());
+
+// create a hub manager on peer side and link it with encounter manager
+HubConnectionManager hubConnectionManager = new HubConnectionManagerImpl(this.encounterManager, asapPeer);
+```
+Now we are ready to work with a hub.
+
+# connect and disconnect
+A peer can be connected to a hub by calling a single methode: ```hubConnectionManager.connectHub```.
 
 ```java
 SharkPeer sharkPeer = ...; // there is a peer
@@ -29,7 +48,6 @@ hubDescriptions.add(localHostHubDescription);
 HubManager.connectASAPHubs(hubDescriptions, sharkPeer.getASAPPeer(), true);
 ```
 
-### add and remove HubConnector
 
 You can add and remove `HubConnector` objects to a [ASAPHubManager](https://github.com/SharedKnowledge/ASAPHub/blob/master/src/main/java/net/sharksystem/hub/peerside/ASAPHubManager.java). This manager performs a simple algorithm:
 This approach enables you to connect to the Hub using a custom HubConnector object.
